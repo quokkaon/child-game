@@ -1,0 +1,129 @@
+{
+  "_doc": "콘텐츠 등록부. status가 ready인 항목만 실제 실행됩니다. planned 항목은 '짓는 중'으로 안내하고 다른 놀이를 제안합니다(가짜 화면 없음). data는 게임 로직과 분리된 교육 콘텐츠입니다.",
+  "list": [
+    {
+      "id": "robot_build", "area": "robot_lab", "status": "ready", "title": "로봇 만들기", "engines": ["assembly", "drag", "counting", "touch"],
+      "goals": ["수량(하나, 둘)", "공간지각(위치에 맞게 붙이기)", "순서대로 완성하기"],
+      "difficulty": { "default": "normal", "levels": { "easy": { "distractors": 0 }, "normal": { "distractors": 1 }, "hard": { "distractors": 2 } } },
+      "data": {
+        "intro": "로봇 몸통이 도착했어! 같이 로봇을 만들어 보자!",
+        "colors": ["#4F7CFF", "#FF6B6B", "#38B000", "#B57BFF", "#FF9F1C"],
+        "labels": { "arm": "팔", "leg": "다리", "head": "머리", "battery": "배터리", "wheel": "바퀴" },
+        "steps": [
+          { "type": "arm", "count": 2, "label": "팔", "prompt": "로봇에게 팔을 달아 줄래?", "count_lines": ["팔 하나!", "팔 두 개! 팔이 다 붙었어!"], "done": "이제 다리를 달아 보자!" },
+          { "type": "leg", "count": 2, "label": "다리", "prompt": "다리 두 개를 찾아서 붙여 줘!", "count_lines": ["다리 하나!", "다리 두 개! 이제 걸을 수 있겠다!"], "done": "다음은 머리야!" },
+          { "type": "head", "count": 1, "label": "머리", "prompt": "로봇 머리를 올려 줄래?", "count_lines": ["머리 완성!"], "done": "마지막으로 힘이 필요해!" },
+          { "type": "battery", "count": 1, "label": "배터리", "prompt": "배터리를 넣으면 로봇이 움직여! 배터리를 찾아 줘!", "count_lines": ["배터리 충전 완료!"] }
+        ],
+        "finale": ["삐빅! 안녕! 나는 새로 태어난 로봇이야!", "팔 두 개, 다리 두 개, 머리 하나. 멋진 로봇이 완성됐어!"],
+        "paint_line": "${color} 로봇으로 바꿨어!",
+        "wrong": "그건 ${got}야. 지금은 ${want}를 찾고 있어!"
+      },
+      "voice": ["팔", "다리", "머리", "배터리", "빨간색", "파란색"],
+      "next": ["rocket_launch", "numbers"]
+    },
+    {
+      "id": "rocket_launch", "area": "space_center", "status": "ready", "title": "로켓 발사", "engines": ["assembly", "drag", "touch", "sequence"],
+      "goals": ["순서 이해", "거꾸로 세기(5→1)", "협응(문질러 연료 채우기)"],
+      "difficulty": { "default": "normal", "levels": { "easy": { "distractors": 0, "fuelTaps": 6, "countFrom": 5 }, "normal": { "distractors": 0, "fuelTaps": 8, "countFrom": 5 }, "hard": { "distractors": 1, "fuelTaps": 10, "countFrom": 10 } } },
+      "data": {
+        "intro": "우주로 갈 로켓을 같이 만들자!",
+        "labels": { "engine": "엔진", "body": "몸통", "fin": "날개", "nose": "뾰족한 머리" },
+        "steps": [
+          { "type": "engine", "count": 1, "label": "엔진", "prompt": "맨 아래에 엔진을 놓아 줘!", "count_lines": ["엔진 장착!"] },
+          { "type": "body", "count": 1, "label": "몸통", "prompt": "엔진 위에 로켓 몸통을 올려 줘!", "count_lines": ["몸통 장착!"] },
+          { "type": "fin", "count": 2, "label": "날개", "prompt": "양쪽에 날개를 달아 줄래?", "count_lines": ["날개 하나!", "날개 두 개!"] },
+          { "type": "nose", "count": 1, "label": "뾰족한 머리", "prompt": "맨 위에 뾰족한 머리를 씌워 줘!", "count_lines": ["로켓 완성!"] }
+        ],
+        "fuel_prompt": "이제 연료를 채우자! 연료 펌프를 문지르거나 톡톡 눌러 줘!",
+        "fuel_half": "반이나 찼어!",
+        "fuel_done": "연료 가득! 발사 준비 끝!",
+        "countdown_intro": "다 같이 세어 보자!",
+        "launch": "발사!",
+        "after": "우주에 도착했어! 태양계를 구경하자!",
+        "wrong": "그건 ${got}야. 지금은 ${want}가 필요해!"
+      },
+      "next": ["solar_system"]
+    },
+    {
+      "id": "solar_system", "area": "space_center", "status": "ready", "title": "태양계 탐험", "engines": ["exploration", "choice", "touch"],
+      "goals": ["행성 이름", "행성의 색·고리·크기 비교", "과학적 호기심"],
+      "difficulty": { "default": "normal", "levels": { "easy": { "quizAfter": 4 }, "normal": { "quizAfter": 3 }, "hard": { "quizAfter": 2 } } },
+      "data": {
+        "intro": "여기는 태양계야! 가 보고 싶은 행성을 콕 누르거나 이름을 말해 줘!",
+        "overview_prompt": "다른 행성도 가 볼까?",
+        "quiz": [
+          { "q": "가장 큰 행성은 어디일까? 콕 눌러 봐!", "answer": "jupiter", "options": ["jupiter", "mars", "mercury"], "praise": "맞아! 목성이 제일 커!" },
+          { "q": "멋진 고리가 있는 행성을 찾아볼까?", "answer": "saturn", "options": ["saturn", "earth", "venus"], "praise": "맞아! 토성은 멋진 고리가 있어!" },
+          { "q": "우리가 사는 행성은 어디일까?", "answer": "earth", "options": ["earth", "mars", "neptune"], "praise": "맞아! 우리는 지구에 살아!" },
+          { "q": "빨간 행성은 어디일까?", "answer": "mars", "options": ["mars", "uranus", "jupiter"], "praise": "맞아! 화성은 붉은 행성이야!" }
+        ]
+      },
+      "next": ["earth_layers", "rocket_launch"]
+    },
+    {
+      "id": "earth_layers", "area": "earth_lab", "status": "ready", "title": "지구 속 탐험", "engines": ["exploration", "choice", "touch"],
+      "goals": ["지구 내부 구조(지각·맨틀·외핵·내핵)", "안과 밖, 가운데 개념"],
+      "difficulty": { "default": "normal", "levels": { "easy": { "quiz": 1 }, "normal": { "quiz": 2 }, "hard": { "quiz": 3 } } },
+      "data": {
+        "intro": "지구 속에는 뭐가 있을까? 지구를 콕 눌러서 반으로 잘라 보자!",
+        "open": "짠! 지구 속이 보여! 색깔마다 눌러 봐!",
+        "all_seen": "지구 속을 다 살펴봤어! 이제 문제를 내 볼게!",
+        "quiz": [
+          { "q": "지구의 한가운데는 어디일까? 콕 눌러 봐!", "answer": "inner_core", "praise": "맞아! 한가운데는 내핵이야!" },
+          { "q": "우리가 사는 땅은 어디일까?", "answer": "crust", "praise": "맞아! 우리는 지각 위에 살아!" },
+          { "q": "녹은 쇠가 흐르는 곳은 어디일까?", "answer": "outer_core", "praise": "맞아! 외핵이야!" }
+        ]
+      },
+      "next": ["solar_system", "rocket_launch"]
+    },
+    {
+      "id": "numbers", "area": "numbers", "status": "ready", "title": "숫자 놀이", "engines": ["counting", "choice", "touch"],
+      "goals": ["1~20 수 세기", "수와 수량 연결", "숫자 읽기"],
+      "difficulty": { "default": "normal", "levels": { "easy": { "min": 1, "max": 5, "rounds": 4 }, "normal": { "min": 2, "max": 10, "rounds": 5 }, "hard": { "min": 6, "max": 20, "rounds": 5 } } },
+      "data": {
+        "intro": "숫자 놀이 시작! 같이 세어 보자!",
+        "themes": [
+          { "item": "star", "name": "별", "unit": "개" },
+          { "item": "rocketToy", "name": "로켓", "unit": "개" },
+          { "item": "robotHead", "name": "로봇", "unit": "개" },
+          { "item": "planetToy", "name": "행성", "unit": "개" },
+          { "item": "apple", "name": "사과", "unit": "개" }
+        ],
+        "count_prompt": "${name}을 하나씩 콕콕 눌러서 세어 볼까?",
+        "ask": "모두 몇 개야? 숫자를 눌러 주거나 말해 줘!",
+        "praise": "맞아! ${name} ${count}!",
+        "retry": "같이 다시 세어 볼까?",
+        "recount": "하나씩 다시 세어 보자!"
+      },
+      "next": ["shopping", "robot_build"]
+    },
+    {
+      "id": "shopping", "area": "mart", "status": "ready", "title": "장보기", "engines": ["drag", "counting", "touch"],
+      "goals": ["수량만큼 담기", "과일 이름", "복합 주문 기억하기(어려움)"],
+      "difficulty": { "default": "normal", "levels": { "easy": { "maxCount": 3, "kinds": 1, "orders": 3 }, "normal": { "maxCount": 5, "kinds": 1, "orders": 4 }, "hard": { "maxCount": 3, "kinds": 2, "orders": 4 } } },
+      "data": {
+        "intro": "마트에 왔어! 내가 부탁하는 과일을 바구니에 담아 줘!",
+        "fruits": [
+          { "id": "apple", "name": "사과" }, { "id": "banana", "name": "바나나" }, { "id": "orange", "name": "오렌지" },
+          { "id": "grape", "name": "포도" }, { "id": "strawberry", "name": "딸기" }
+        ],
+        "order": "${list} 바구니에 담아 줄래?",
+        "wrong": "그건 ${got}야! ${want}를 찾아볼까?",
+        "enough": "${name}는 충분해! 이제 ${next}!",
+        "order_done": ["고마워! 주문 완료!", "딱 맞게 담았어! 최고야!"],
+        "next_order": "다음 손님 주문이야!"
+      },
+      "next": ["numbers", "robot_build"]
+    },
+    { "id": "robot_repair", "area": "robot_lab", "status": "planned", "title": "로봇 고치기", "engines": ["drag", "touch"], "next": ["robot_build"] },
+    { "id": "volcano", "area": "earth_lab", "status": "planned", "title": "화산 관찰", "engines": ["exploration"], "next": ["earth_layers"] },
+    { "id": "drawing", "area": "creative", "status": "planned", "title": "그림 그리기", "engines": ["drawing"], "next": ["robot_build"] },
+    { "id": "coloring", "area": "creative", "status": "planned", "title": "색칠하기", "engines": ["drawing"], "next": ["robot_build"] },
+    { "id": "piano", "area": "creative", "status": "planned", "title": "피아노 연주", "engines": ["sound"], "next": ["numbers"] },
+    { "id": "hangul", "area": "hangul", "status": "planned", "title": "한글 놀이", "engines": ["choice", "matching"], "next": ["numbers"] },
+    { "id": "english", "area": "english", "status": "planned", "title": "영어 놀이", "engines": ["choice"], "next": ["numbers"] },
+    { "id": "science_lab", "area": "science_lab", "status": "planned", "title": "과학 실험", "engines": ["exploration"], "next": ["earth_layers"] },
+    { "id": "habits", "area": "habits", "status": "planned", "title": "생활습관 놀이", "engines": ["sequence"], "next": ["shopping"] }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "_doc": "캐릭터 정의. 새 캐릭터는 이 배열에 항목을 추가하면 됩니다. images의 각 상태 이미지가 없으면 default 이미지 → 내장 SVG(renderer) 순서로 대체합니다. 상태: default, greet, talk, listen, think, happy, cheer, praise, rest",
+  "default": "robo",
+  "list": [
+    {
+      "id": "robo",
+      "name": "로보",
+      "aliases": ["로보", "로봇", "로보야"],
+      "renderer": "robot",
+      "images": {},
+      "voice": { "rate": 1.0, "pitch": 1.15 },
+      "tone": "친근한 반말, 짧은 문장",
+      "personality": "호기심 많고 다정한 탐험 로봇",
+      "theme": { "primary": "#4F7CFF", "secondary": "#FFB547" },
+      "motion": { "idle": "float", "happy": "bounce" },
+      "placeholder": true
+    },
+    {
+      "id": "zibi",
+      "name": "지비",
+      "aliases": ["지비", "외계인", "지비야"],
+      "renderer": "alien",
+      "images": {},
+      "voice": { "rate": 1.0, "pitch": 1.35 },
+      "tone": "밝고 장난스러운 반말",
+      "personality": "지구가 궁금한 꼬마 외계인",
+      "theme": { "primary": "#33B679", "secondary": "#B57BFF" },
+      "motion": { "idle": "float", "happy": "bounce" },
+      "placeholder": true
+    }
+  ]
+}

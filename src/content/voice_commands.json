@@ -1,0 +1,57 @@
+{
+  "_doc": "음성 명령 사전. patterns는 공백을 제거한 소문자 발화에 대한 정규식입니다. weight가 높을수록 우선합니다. game은 실행할 콘텐츠 ID, action은 앱 공통 동작입니다.",
+  "negation": "(싫어|싫다|싫은데|싫단|싫거든|하기싫|안할래|안할거|안해|안하고싶|안갈래|안갈거|안볼래|안볼거|안살래|안놀래|안만들|안탈래|안칠래|안그릴|하지마|하지말|않을래|않아|안하는|말래)",
+  "stopPhrases": "(그만할래|그만하자|그만할게|그만|이제끝|끝낼래|끝내자|잘래|자러갈래|쉴래)",
+  "yes": "^(응|어|네|예|넹|웅|좋아|좋다|그래|당연하지|당연|할래|하자|해|해볼래|갈래|가자|ㅇㅇ|오케이|ok|yes)$",
+  "no": "^(아니|아니야|아니요|아뇨|싫어|안해|안할래|노|no|다른거)$",
+  "commands": [
+    { "intent": "math", "game": "numbers", "weight": 1.0, "patterns": ["숫자", "수놀이", "세어", "세고", "세볼", "세기", "셈놀이", "수학", "산수", "몇개", "숫자세"] },
+    { "intent": "shopping", "game": "shopping", "weight": 1.0, "patterns": ["장보", "마트", "시장", "가게", "슈퍼", "쇼핑", "과일사", "사과사", "바나나사", "물건사", "사러가", "장봐"] },
+    { "intent": "robot_build", "game": "robot_build", "weight": 1.0, "patterns": ["로봇만들", "로봇조립", "로봇을만들", "로봇놀이", "로봇연구소", "로봇$", "로보트", "조립"] },
+    { "intent": "robot_repair", "game": "robot_repair", "weight": 1.15, "patterns": ["로봇.{0,3}고쳐", "로봇.{0,3}고치", "로봇.{0,3}수리", "고장난로봇"] },
+    { "intent": "rocket_launch", "game": "rocket_launch", "weight": 1.1, "patterns": ["로켓", "로케트", "우주선", "발사"] },
+    { "intent": "space_explore", "game": "solar_system", "weight": 1.0, "patterns": ["우주", "태양계", "행성", "별보", "우주탐험"] },
+    { "intent": "planet_mercury", "game": "solar_system", "slots": { "planet": "mercury" }, "weight": 1.2, "patterns": ["수성"] },
+    { "intent": "planet_venus", "game": "solar_system", "slots": { "planet": "venus" }, "weight": 1.2, "patterns": ["금성"] },
+    { "intent": "planet_earth", "game": "solar_system", "slots": { "planet": "earth" }, "weight": 1.1, "patterns": ["지구(?!속|안|내부|의속|의안|안쪽|과학|연구)"] },
+    { "intent": "planet_mars", "game": "solar_system", "slots": { "planet": "mars" }, "weight": 1.2, "patterns": ["화성"] },
+    { "intent": "planet_jupiter", "game": "solar_system", "slots": { "planet": "jupiter" }, "weight": 1.2, "patterns": ["목성"] },
+    { "intent": "planet_saturn", "game": "solar_system", "slots": { "planet": "saturn" }, "weight": 1.2, "patterns": ["토성"] },
+    { "intent": "planet_uranus", "game": "solar_system", "slots": { "planet": "uranus" }, "weight": 1.2, "patterns": ["천왕성", "천황성"] },
+    { "intent": "planet_neptune", "game": "solar_system", "slots": { "planet": "neptune" }, "weight": 1.2, "patterns": ["해왕성"] },
+    { "intent": "planet_sun", "game": "solar_system", "slots": { "planet": "sun" }, "weight": 1.15, "patterns": ["태양(?!계)", "^해$", "해님", "햇님"] },
+    { "intent": "earth_layers", "game": "earth_layers", "weight": 1.3, "patterns": ["지구.{0,2}속", "지구.{0,2}안", "지구내부", "땅속", "땅밑", "맨틀", "지각", "내핵", "외핵", "지구과학"] },
+    { "intent": "volcano", "game": "volcano", "weight": 1.2, "patterns": ["화산", "용암", "마그마"] },
+    { "intent": "drawing", "game": "drawing", "weight": 1.0, "patterns": ["그림", "그릴", "그리고", "그려"] },
+    { "intent": "coloring", "game": "coloring", "weight": 1.1, "patterns": ["색칠"] },
+    { "intent": "piano", "game": "piano", "weight": 1.1, "patterns": ["피아노", "악기", "연주", "노래"] },
+    { "intent": "hangul", "game": "hangul", "weight": 1.0, "patterns": ["한글", "글자", "가나다", "기역", "니은"] },
+    { "intent": "english", "game": "english", "weight": 1.0, "patterns": ["영어", "알파벳", "abc", "에이비씨"] },
+    { "intent": "science_lab", "game": "science_lab", "weight": 1.0, "patterns": ["실험", "자석", "그림자"] },
+    { "intent": "habits", "game": "habits", "weight": 1.0, "patterns": ["양치", "손씻", "정리"] },
+
+    { "intent": "show_hint", "action": "hint", "weight": 1.4, "patterns": ["도와", "모르겠", "몰라", "힌트", "알려줘", "가르쳐"] },
+    { "intent": "easier", "action": "easier", "weight": 1.4, "patterns": ["어려워", "어렵", "못하겠", "너무힘들"] },
+    { "intent": "repeat", "action": "repeat", "weight": 1.5, "patterns": ["다시말해", "뭐라고", "다시한번말", "못들었", "한번더말", "다시들려"] },
+    { "intent": "replay", "action": "replay", "weight": 1.3, "patterns": ["또할래", "또하자", "또해", "한번더", "다시할래", "다시하자", "또$"] },
+    { "intent": "suggest_game", "action": "suggest", "weight": 1.3, "patterns": ["다른거", "다른놀이", "딴거", "다른것", "뭐하지", "뭐할까", "심심"] },
+    { "intent": "home", "action": "home", "weight": 1.35, "patterns": ["집에", "집으로", "처음으로", "홈으로", "기지로", "나갈래", "나가자", "돌아가"] },
+    { "intent": "stop", "action": "stop", "weight": 1.5, "patterns": ["그만할래", "그만하자", "그만할게", "^그만$", "끝낼래", "끝내자", "이제끝", "잘래", "쉴래"] },
+    { "intent": "greeting", "action": "greet", "weight": 0.6, "patterns": ["^안녕", "반가워", "하이"] }
+  ],
+  "slots": {
+    "color": [
+      ["red", "빨간|빨강|빨갛"], ["orange", "주황"], ["yellow", "노란|노랑|노랗"], ["green", "초록|녹색|연두"],
+      ["blue", "파란|파랑|파랗|하늘색"], ["purple", "보라"], ["pink", "분홍|핑크"], ["white", "하얀|흰|하양"], ["black", "검은|까만|검정"]
+    ],
+    "fruit": [
+      ["apple", "사과"], ["banana", "바나나"], ["orange", "오렌지|귤"], ["grape", "포도"], ["strawberry", "딸기"]
+    ],
+    "direction": [
+      ["right", "오른"], ["left", "왼"], ["up", "위로|위쪽|올라"], ["down", "아래|내려"]
+    ],
+    "layer": [
+      ["crust", "지각|껍질|겉"], ["mantle", "맨틀"], ["outer_core", "외핵|바깥핵"], ["inner_core", "내핵|가운데|한가운데|속핵|안쪽핵"]
+    ]
+  }
+}

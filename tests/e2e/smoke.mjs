@@ -1,0 +1,10 @@
+import { setup, open, wake, shot, sleep } from './helpers.mjs';
+const env = await setup();
+const { page, errors } = await open(env, {});
+await shot(page, '00-wake');
+await wake(page);
+await sleep(600);
+await shot(page, '01-home');
+console.log('spoken:', await page.evaluate(() => window.__spoken));
+console.log('errors:', errors);
+await env.browser.close(); env.server.close();

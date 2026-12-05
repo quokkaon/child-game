@@ -1,0 +1,19 @@
+{
+  "name": "kids-play-world",
+  "version": "0.1.0",
+  "private": true,
+  "description": "5세 유아용 음성 대화형 종합교육 웹앱 (식스샵프로 블록)",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs && node tools/dev-server.mjs",
+    "test:unit": "node tools/build.mjs && node --test tests/unit/*.test.mjs",
+    "test:e2e": "node tools/build.mjs && node tests/e2e/run.mjs",
+    "test": "npm run test:unit && node tests/e2e/run.mjs",
+    "validate": "node tools/build.mjs && node tools/validate.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "handlebars": "4.7.10"
+  }
+}

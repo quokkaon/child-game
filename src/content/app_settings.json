@@ -1,0 +1,23 @@
+{
+  "_doc": "앱 기본값. 우선순위: 이 기본값 < 식스샵 블록 설정(property) < 보호자 설정(기기 저장).",
+  "voiceGuide": true,
+  "speechRate": 1.0,
+  "speechPitch": 1.0,
+  "voiceURI": "",
+  "micEnabled": false,
+  "micConsent": false,
+  "autoListen": false,
+  "onDeviceOnly": false,
+  "listenTimeoutMs": 7000,
+  "maxAutoListenMisses": 2,
+  "sfx": true,
+  "bgm": false,
+  "animationLevel": "normal",
+  "dailyMinutes": 30,
+  "hintIdleMs": 9000,
+  "idleSleepMs": 180000,
+  "difficulty": {},
+  "disabledGames": [],
+  "characterId": "",
+  "characterName": ""
+}

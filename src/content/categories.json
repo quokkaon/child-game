@@ -1,0 +1,15 @@
+{
+  "_doc": "탐험기지의 놀이 공간(교육 영역). order 순서대로 왼쪽에서 오른쪽으로 배치됩니다. primary는 장소를 눌렀을 때 바로 시작하는 콘텐츠입니다.",
+  "list": [
+    { "id": "robot_lab", "title": "로봇 연구소", "art": "robot_lab", "primary": "robot_build", "games": ["robot_build", "robot_repair"], "size": "l" },
+    { "id": "space_center", "title": "우주 탐험센터", "art": "space_center", "primary": "rocket_launch", "games": ["rocket_launch", "solar_system"], "size": "l" },
+    { "id": "earth_lab", "title": "지구과학 연구소", "art": "earth_lab", "primary": "earth_layers", "games": ["earth_layers", "volcano"], "size": "l" },
+    { "id": "numbers", "title": "숫자 놀이터", "art": "numbers", "primary": "numbers", "games": ["numbers"], "size": "m" },
+    { "id": "mart", "title": "마트", "art": "mart", "primary": "shopping", "games": ["shopping"], "size": "m" },
+    { "id": "science_lab", "title": "과학 실험실", "art": "science_lab", "primary": "science_lab", "games": ["science_lab"], "size": "m" },
+    { "id": "hangul", "title": "한글 놀이방", "art": "hangul", "primary": "hangul", "games": ["hangul"], "size": "s" },
+    { "id": "english", "title": "영어 놀이방", "art": "english", "primary": "english", "games": ["english"], "size": "s" },
+    { "id": "creative", "title": "창작 놀이방", "art": "creative", "primary": "drawing", "games": ["drawing", "coloring", "piano"], "size": "s" },
+    { "id": "habits", "title": "생활습관 놀이방", "art": "habits", "primary": "habits", "games": ["habits"], "size": "s" }
+  ]
+}
