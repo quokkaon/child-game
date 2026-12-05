@@ -8,6 +8,7 @@
     "build": "node tools/build.mjs",
     "dev": "node tools/build.mjs && node tools/dev-server.mjs",
     "dev:phone": "node tools/build.mjs && node tools/dev-server.mjs --phone",
+    "preview": "node tools/build.mjs && node tools/build-preview.mjs",
     "test:unit": "node tools/build.mjs && node --test tests/unit/*.test.mjs",
     "test:e2e": "node tools/build.mjs && node tests/e2e/run.mjs",
     "test": "npm run test:unit && node tests/e2e/run.mjs",

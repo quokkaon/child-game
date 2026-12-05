@@ -8,6 +8,7 @@
 npm run build      # src/ → blocks/kids-play-world.sbm(.sbmc) 단일 블록 생성 + 정적 검증
 npm run dev        # 빌드 후 http://localhost:5173 로컬 하니스(dev/) 실행 — bm API 흉내
 npm run dev:phone  # 같은 와이파이의 휴대폰/태블릿에서 접속 가능(0.0.0.0), 접속 주소 출력. http라 휴대폰 마이크는 막힐 수 있음
+npm run preview    # 식스샵 없이 여는 단일 HTML 미리보기 preview/index.html 생성(커밋 안 함, 테스트 링크용)
 npm run test:unit  # 의도 분석 단위 테스트 (node:test)
 npm run test:e2e   # Playwright 시나리오 28종 (음성 API는 mock) → test-results/
 npm run validate   # 공식 @sixshop/mcp-block-dev-kit 연결 확인 (검증 전용 도구는 키트에 없음)
